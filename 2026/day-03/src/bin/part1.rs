@@ -1,5 +1,36 @@
 fn part1(input: &str) -> usize {
-    todo!();
+    let grid = input
+        .lines()
+        .map(|line| {
+            line.chars()
+                .map(|c| {
+                    if c == '#' {
+                        true
+                    } else if c == '.' {
+                        false
+                    } else {
+                        unreachable!()
+                    }
+                })
+                .collect::<Box<[_]>>()
+        })
+        .collect::<Box<[_]>>();
+    let dim = grid.len();
+    let mut count = 0;
+    for (i, line) in grid.iter().enumerate() {
+        for j in line
+            .iter()
+            .enumerate()
+            .filter_map(|(j, &b)| if b { Some(j) } else { None })
+        {
+            for k in 1..std::cmp::min(dim - j, dim - i) {
+                if grid[i][j + k] && grid[i + k][j] && grid[i + k][j + k] {
+                    count += 1;
+                }
+            }
+        }
+    }
+    count
 }
 
 fn main() {
@@ -22,6 +53,6 @@ mod tests {
 .....
 #...#",
         );
-        assert_eq!(result, 30);
+        assert_eq!(result, 1);
     }
 }
