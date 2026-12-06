@@ -30,12 +30,7 @@ fn solve(v: &[u64], scratch: &mut [u64]) -> usize {
 }
 
 fn part2(input: &str) -> usize {
-    let mut count = 0usize;
     let mut scratch = vec![0; 2000].into_boxed_slice();
-    // for line in input.lines() {
-    //
-    //     count += s;
-    // }
     let v = input
         .chars()
         .filter_map(|c| {
@@ -56,9 +51,7 @@ fn part2(input: &str) -> usize {
         })
         .collect::<Box<[u64]>>();
     scratch.fill(0);
-    let s = solve(&v, &mut scratch);
-    println!("{s}");
-    count
+    solve(&v, &mut scratch)
 }
 
 fn main() {

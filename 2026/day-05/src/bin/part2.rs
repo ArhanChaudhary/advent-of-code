@@ -38,7 +38,7 @@ fn push(button: Button, display: u64) -> u64 {
         Button::Oct => {
             let mut new = 0;
             let mut remainder = display;
-            for pos in (0..(display as f64).log(8.0).floor() as u32 + 1).rev() {
+            for pos in (0..=(display as f64).log(8.0) as u32).rev() {
                 let multiplier = 8u64.pow(pos);
                 let pow = remainder / multiplier;
                 remainder -= pow * multiplier;
